@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="project-controls">
+        <button id="save-project">Save Project</button>
+        <input type="file" id="load-project" accept=".json" style="display: none;">
+        <button onclick="document.getElementById('load-project').click()">Load Project</button>
+        <button id="settings-btn">Settings</button>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Settings</h2>
+            <h4>Gemini API Keys</h4>
+            <div id="api-keys-list"></div>
+            <div class="add-key-form">
+                <input type="text" id="new-api-key" placeholder="Enter new API Key">
+                <button id="add-api-key-btn">Add Key</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel" id="file-structure-panel">
+            <h2>File Structure</h2>
+            <!-- File tree will be rendered here -->
+        </div>
+        <div class="resizer" id="resizer-left"></div>
+        <div class="panel" id="code-editor-panel">
+            <h2>Code Editor</h2>
+            <!-- CodeMirror instance will be here -->
+        </div>
+        <div class="resizer" id="resizer-right"></div>
+        <div class="panel" id="ai-mission-control-panel">
+            <h2>AI Mission Control</h2>
+            <div class="mission-prompt">
+                <textarea id="mission-prompt-input" placeholder="Enter your high-level mission..."></textarea>
+                <button id="start-mission-btn">Start Mission</button>
+            </div>
+            <div class="mission-controls">
+                <button id="pause-mission-btn" disabled>Pause</button>
+                <button id="continue-mission-btn" disabled>Continue</button>
+                <button id="stop-restore-btn" disabled>Stop & Restore</button>
+            </div>
+            <h3>Live Activity Feed</h3>
+            <div id="activity-feed" class="activity-feed"></div>
+            <hr>
+            <div id="agent-chats">
+                <!-- Collapsible agent chat views will be generated here -->
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
